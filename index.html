@@ -3,101 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>VIDEY FANNY</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 15px;
-}
-
-header {
-    background: #151515;
-    padding: 18px;
-    border-bottom: 3px solid red;
-    margin-bottom: 20px;
-}
-
-h1 {
-    color: red;
-    margin: 0;
-}
-
-h2 {
-    font-size: 20px;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 15px;
 }
 
 .container {
-    max-width: 850px;
-    margin: auto;
+  max-width: 850px;
+  margin: auto;
 }
 
+header {
+  background: #151515;
+  padding: 18px;
+  border-bottom: 3px solid red;
+  margin-bottom: 20px;
+}
+
+h1 { color: red; margin: 0; }
+
 .player {
-    background: #181818;
-    padding: 10px;
-    border-radius: 12px;
+  background: #181818;
+  padding: 10px;
+  border-radius: 12px;
+  margin-top: 15px;
 }
 
 video {
-    width: 100%;
-    display: block;
-    background: black;
-    border-radius: 8px;
+  width: 100%;
+  display: block;
+  background: black;
+  border-radius: 8px;
 }
 
 button {
-    background: red;
-    color: white;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 15px;
+  background: red;
+  color: white;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
 }
 
-button:hover {
-    background: darkred;
-}
-
-.info {
-    background: #191919;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 20px;
-}
-
-footer {
-    text-align: center;
-    color: #888;
-    margin-top: 40px;
-    padding: 20px;
-}
-</style>
-</head>
-<style>
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 15px;
-  margin-top: 25px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
 }
 
 .video-card {
-  background: #252b43;
+  background: #202020;
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  color: white;
-  border: 1px solid #414967;
+  border: 1px solid #444;
 }
 
 .thumb {
@@ -106,15 +76,15 @@ footer {
   align-items: center;
   justify-content: center;
   font-size: 42px;
-  background: linear-gradient(135deg, #762c52, #172b59);
+  background: linear-gradient(135deg,#762c52,#172b59);
 }
 
 .thumb.two {
-  background: linear-gradient(135deg, #164e63, #312e81);
+  background: linear-gradient(135deg,#164e63,#312e81);
 }
 
 .thumb.three {
-  background: linear-gradient(135deg, #7c2d12, #581c87);
+  background: linear-gradient(135deg,#7c2d12,#581c87);
 }
 
 .video-card h3 {
@@ -129,96 +99,107 @@ footer {
 }
 
 .video-card:hover {
-  transform: scale(1.03);
-  border-color: #ff405c;
+  border-color: red;
+}
+
+.info {
+  background: #191919;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  margin-top: 40px;
+  padding: 20px;
 }
 </style>
+</head>
 
-<h2>🎬 GALERI VIDEO</h2>
-<p>Pilih video favorit Anda</p>
-
-<div class="gallery">
-
-  <div class="video-card"
-    onclick="pilihVideo('017_010%20%284%29.mp4','Video Favorit 1')">
-    <div class="thumb">▶</div>
-    <h3>Video Favorit 1</h3>
-    <p>Klik untuk menonton</p>
-  </div>
-
-  <div class="video-card"
-    onclick="pilihVideo('video2.mp4','Video Favorit 2')">
-    <div class="thumb two">▶</div>
-    <h3>Video Favorit 2</h3>
-    <p>Klik untuk menonton</p>
-  </div>
-
-  <div class="video-card"
-    onclick="pilihVideo('video3.mp4','Video Favorit 3')">
-    <div class="thumb three">▶</div>
-    <h3>Video Favorit 3</h3>
-    <p>Klik untuk menonton</p>
-  </div>
-
-</div>
-
-<h2 id="judulVideo">Video Favorit 1</h2>
-
-<video id="myVideo" controls playsinline
-       preload="metadata" width="100%">
-  <source src="017_010%20%284%29.mp4"
-          type="video/mp4">
-</video>
-
-<script>
-function pilihVideo(file, judul) {
-  const video = document.getElementById("myVideo");
-  document.getElementById("judulVideo").textContent = judul;
-  video.src = file;
-  video.load();
-  video.play();
-}
-</script>
 <body>
 
 <header>
-    <h1>▶ VIDEY FANNY</h1>
+  <h1>▶ VIDEY FANNY</h1>
 </header>
 
 <div class="container">
 
-    <h2>Selamat Datang</h2>
+  <h2>Selamat Datang</h2>
+  <p>Nikmati koleksi video favorit Anda.</p>
 
-    <p>Nikmati koleksi video favorit Anda.</p>
+  <div class="player">
+    <h2 id="judulVideo">Video Favorit 1</h2>
 
-    <div class="player">
-  <video id="myVideo" controls playsinline preload="metadata" width="100%">
-    <source src="https://salsabilahanifa2016-spec.github.io/video-gratis/017_010%20%284%29.mp4" type="video/mp4">
-    Browser Anda tidak mendukung video.
-  </video>
+    <video id="myVideo" controls playsinline preload="metadata">
+      <source
+        src="https://salsabilahanifa2016-spec.github.io/video-gratis/017_010%20%284%29.mp4"
+        type="video/mp4">
+    </video>
 
-  <button onclick="playVideo()">
-    ▶ PLAY VIDEO
-  </button>
+    <button onclick="playVideo()">▶ PLAY VIDEO</button>
+  </div>
 
+  <h2>🎬 GALERI VIDEO</h2>
+  <p>Pilih video favorit Anda.</p>
 
-</div>
+  <div class="gallery">
 
-    <div class="info">
-        <h3>VIDEO GRATIS</h3>
-        <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
+    <div class="video-card"
+      onclick="pilihVideo('https://salsabilahanifa2016-spec.github.io/video-gratis/017_010%20%284%29.mp4','Video Favorit 1')">
+      <div class="thumb">▶</div>
+      <h3>Video Favorit 1</h3>
+      <p>Klik untuk menonton</p>
     </div>
+
+    <div class="video-card"
+      onclick="pilihVideo('video2.mp4','Video Favorit 2')">
+      <div class="thumb two">▶</div>
+      <h3>Video Favorit 2</h3>
+      <p>Segera hadir</p>
+    </div>
+
+    <div class="video-card"
+      onclick="pilihVideo('video3.mp4','Video Favorit 3')">
+      <div class="thumb three">▶</div>
+      <h3>Video Favorit 3</h3>
+      <p>Segera hadir</p>
+    </div>
+
+  </div>
+
+  <div class="info">
+    <h3>VIDEO GRATIS</h3>
+    <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
+  </div>
 
 </div>
 
 <footer>
-    © 2026 VIDEO GRATIS
+  © 2026 VIDEO GRATIS
 </footer>
 
 <script>
 function playVideo() {
-    const video = document.getElementById("myVideo");
-    video.play();
+  const video = document.getElementById("myVideo");
+  video.play();
+}
+
+function pilihVideo(file, judul) {
+  const video = document.getElementById("myVideo");
+
+  document.getElementById("judulVideo").textContent = judul;
+
+  video.src = file;
+  video.load();
+  video.play().catch(() => {
+    alert("Video belum tersedia atau gagal diputar.");
+  });
+
+  document.querySelector(".player").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 </script>
 
