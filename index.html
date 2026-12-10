@@ -83,7 +83,102 @@ footer {
 }
 </style>
 </head>
+<style>
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
 
+.video-card {
+  background: #252b43;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  color: white;
+  border: 1px solid #414967;
+}
+
+.thumb {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  background: linear-gradient(135deg, #762c52, #172b59);
+}
+
+.thumb.two {
+  background: linear-gradient(135deg, #164e63, #312e81);
+}
+
+.thumb.three {
+  background: linear-gradient(135deg, #7c2d12, #581c87);
+}
+
+.video-card h3 {
+  font-size: 14px;
+  padding: 0 10px;
+}
+
+.video-card p {
+  font-size: 12px;
+  padding: 0 10px 10px;
+  color: #ccc;
+}
+
+.video-card:hover {
+  transform: scale(1.03);
+  border-color: #ff405c;
+}
+</style>
+
+<h2>🎬 GALERI VIDEO</h2>
+<p>Pilih video favorit Anda</p>
+
+<div class="gallery">
+
+  <div class="video-card"
+    onclick="pilihVideo('017_010%20%284%29.mp4','Video Favorit 1')">
+    <div class="thumb">▶</div>
+    <h3>Video Favorit 1</h3>
+    <p>Klik untuk menonton</p>
+  </div>
+
+  <div class="video-card"
+    onclick="pilihVideo('video2.mp4','Video Favorit 2')">
+    <div class="thumb two">▶</div>
+    <h3>Video Favorit 2</h3>
+    <p>Klik untuk menonton</p>
+  </div>
+
+  <div class="video-card"
+    onclick="pilihVideo('video3.mp4','Video Favorit 3')">
+    <div class="thumb three">▶</div>
+    <h3>Video Favorit 3</h3>
+    <p>Klik untuk menonton</p>
+  </div>
+
+</div>
+
+<h2 id="judulVideo">Video Favorit 1</h2>
+
+<video id="myVideo" controls playsinline
+       preload="metadata" width="100%">
+  <source src="017_010%20%284%29.mp4"
+          type="video/mp4">
+</video>
+
+<script>
+function pilihVideo(file, judul) {
+  const video = document.getElementById("myVideo");
+  document.getElementById("judulVideo").textContent = judul;
+  video.src = file;
+  video.load();
+  video.play();
+}
+</script>
 <body>
 
 <header>
