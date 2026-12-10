@@ -1,114 +1,136 @@
 <!DOCTYPE html>
 <html lang="id">
-<head><!DOCTYPE html>
-<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Website Video</title>
+
+<title>VIDEO GRATIS</title>
+
 <style>
-body {
-  background: #080808;
-  color: white;
-  font-family: Arial;
-  padding: 20px;
+* {
+    box-sizing: border-box;
 }
-video {
-  width: 100%;
-  max-width: 800px;
-  border-radius: 12px;
-}
-</style>
-</head>
-<body>
 
-<h1>▶ VIDEOS</h1>
-
-        </video>
-        <h3>Video Kedua</h3>
-    </div>
-
-    <div class="video-item">
-        <video controls width="100%">
-            <source src="video3.mp4" type="video/mp4">
-        </video>
-        <h3>Video Ketiga</h3>
-    </div>
-
-</div>
-<video controls playsinline>
-  <source src="videos/video1.mp4" type="video/mp4">
-  Browser tidak mendukung video.
-</video>
-
-</body>
-</html>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Website Video Saya</title>
-
-    <style>
-        body {
-            background: #080808;
-            color: white;
-            font-family: Arial;
-            padding: 20px;
-        }
-
-        h1 {
-            border-bottom: 3px solid red;
-            padding-bottom: 15px;
-        }
-
-        button {
-            background: red;
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <h1>▶ VIDEOS</h1>
-
-    <h2>Selamat Datang</h2>
-
-    <p>Website video pertama saya.</p>
-
-    <button>▶ Next Play</button>
-<style>
 body {
-    background: #111;
+    background: #080808;
     color: white;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 20px;
+    padding: 15px;
+}
+
+header {
+    background: #151515;
+    padding: 18px;
+    border-bottom: 3px solid red;
+    margin-bottom: 20px;
 }
 
 h1 {
-    text-align: center;
     color: red;
+    margin: 0;
 }
 
-.video-container {
-    max-width: 800px;
+h2 {
+    font-size: 20px;
+}
+
+.container {
+    max-width: 850px;
     margin: auto;
-    background: #222;
+}
+
+.player {
+    background: #181818;
     padding: 10px;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 video {
     width: 100%;
+    display: block;
+    background: black;
     border-radius: 8px;
 }
+
+button {
+    background: red;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.info {
+    background: #191919;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    margin-top: 40px;
+    padding: 20px;
+}
 </style>
-</body>
+</head>
+
+<body>
+
+<header>
+    <h1>▶ VIDEO GRATIS</h1>
+</header>
+
+<div class="container">
+
+    <h2>Selamat Datang</h2>
+
+    <p>Nikmati koleksi video favorit Anda.</p>
+
+    <div class="player">
+
+        <video id="myVideo" controls playsinline
+               preload="metadata">
+
+            <source
+              src="LINK_MP4_KAMU"
+              type="video/mp4">
+
+            Browser Anda tidak mendukung video.
+        </video>
+
+        <button onclick="playVideo()">
+            ▶ PLAY VIDEO
+        </button>
+
+    </div>
+
+    <div class="info">
+        <h3>VIDEO GRATIS</h3>
+        <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
+    </div>
+
 </div>
+
+<footer>
+    © 2026 VIDEO GRATIS
+</footer>
+
+<script>
+function playVideo() {
+    const video = document.getElementById("myVideo");
+    video.play();
+}
+</script>
+
+</body>
 </html>
