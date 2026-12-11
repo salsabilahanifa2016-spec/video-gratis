@@ -105,6 +105,7 @@ function status(pesan) {
 
 // Ambil semua video dari database
 async function muatVideo() {
+  async function muatVideo() {
   status("Memuat daftar video...");
 
   const { data, error } = await db
@@ -120,17 +121,17 @@ async function muatVideo() {
   daftarVideo = data.map(item => ({
     id: item.id,
     judul: item.title,
-    deskripsi: item.description || "",
+    deskripsi: "",
     kategori: item.title.toLowerCase().includes("favorit")
       ? "favorit" : "lainnya",
     url: db.storage
       .from("videos")
-      .getPublicUrl(item.storage_path).data.publicUrl
+      .getPublicUrl(item.file_path).data.publicUrl
   }));
+
   tampilkanVideo();
   status("Berhasil memuat " + daftarVideo.length + " video.");
 }
-
 // Tampilkan galeri
 function tampilkanVideo() {
   const gallery = document.querySelector(".gallery");
