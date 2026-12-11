@@ -181,8 +181,12 @@ function pilihVideo(index, hasil) {
   document.getElementById("judulVideo").textContent = item.judul;
   status("Memuat video...");
 
-  video.pause();
-  video.src = item.url + "?t=" + Date.now();
+  vvideo.pause();
+video.removeAttribute("src");
+video.load();
+
+video.src = item.url;
+video.preload = "metadata";
 video.load();
 
   video.onloadedmetadata = () => {
