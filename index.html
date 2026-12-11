@@ -127,7 +127,6 @@ async function muatVideo() {
       .from("videos")
       .getPublicUrl(item.storage_path).data.publicUrl
   }));
-
   tampilkanVideo();
   status("Berhasil memuat " + daftarVideo.length + " video.");
 }
