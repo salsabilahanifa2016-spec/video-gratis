@@ -182,8 +182,8 @@ function pilihVideo(index, hasil) {
   status("Memuat video...");
 
   video.pause();
-  video.src = item.url;
-  video.load();
+  video.src = item.url + "?t=" + Date.now();
+video.load();
 
   video.onloadedmetadata = () => {
     status("Video siap diputar: " + item.judul);
