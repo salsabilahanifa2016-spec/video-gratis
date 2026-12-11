@@ -32,7 +32,7 @@ video{width:100%;background:black;border-radius:8px;display:block;max-height:500
 #status{color:#aaa;font-size:13px}
 footer{text-align:center;color:#888;margin:35px 0 10px}
 @media(max-width:400px){.gallery{grid-template-columns:1fr}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</style>
 </head>
 <body>
 <div class="container">
@@ -84,151 +84,62 @@ Browser Anda tidak mendukung pemutar video.
 </div>
 
 <script>
-const SUPABASE_URL =
-"https://caozpvkxlribhnxtxcig.supabase.co";
+const daftarVideo = [
+{
+judul:"Video Favorit 1",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/vidio1.mp4"
+},
+{
+judul:"Video Favorit 2",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/video2%20(3)%20(1).mp4"
+},
+{
+judul:"Video Favorit 3",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/017_017.mp4"
+}
+];
 
-const SUPABASE_KEY =
-"sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
+const video=document.getElementById("myVideo");
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const video = document.getElementById("myVideo");
-let daftarVideo = [];
-let kategoriAktif = "semua";
-
-function status(pesan) {
-  document.getElementById("status").textContent = pesan;
+function playVideo(){
+video.play().catch(()=>{
+document.getElementById("status").textContent="Video gagal diputar. Periksa alamat video.";
+});
 }
 
-// Ambil semua video dari database
-async function muatVideo() {
-  async function muatVideo() {
-  status("Memuat daftar video...");
-
-  const { data, error } = await db
-    .from("videos")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    status("Gagal mengambil video: " + error.message);
-    return;
-  }
-
-  daftarVideo = data.map(item => ({
-    id: item.id,
-    judul: item.title,
-    deskripsi: "",
-    kategori: item.title.toLowerCase().includes("favorit")
-      ? "favorit" : "lainnya",
-    url: db.storage
-      .from("videos")
-      .getPublicUrl(item.file_path).data.publicUrl
-  }));
-
-  tampilkanVideo();
-  status("Berhasil memuat " + daftarVideo.length + " video.");
-}
-// Tampilkan galeri
-function tampilkanVideo() {
-  const gallery = document.querySelector(".gallery");
-  gallery.innerHTML = "";
-
-  const kata = document.getElementById("search").value.toLowerCase();
-
-  const hasil = daftarVideo.filter(item => {
-    const cocokNama = item.judul.toLowerCase().includes(kata);
-    const cocokKategori =
-      kategoriAktif === "semua" ||
-      item.kategori === kategoriAktif;
-
-    return cocokNama && cocokKategori;
-  });
-
-  if (hasil.length === 0) {
-    gallery.textContent = "Video belum tersedia.";
-    return;
-  }
-
-  hasil.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "video-card";
-
-    const thumb = document.createElement("div");
-    thumb.className = "thumb";
-    thumb.textContent = "▶";
-
-    const title = document.createElement("h3");
-    title.textContent = item.judul;
-
-    const desc = document.createElement("p");
-    desc.textContent = item.deskripsi || "Klik untuk menonton";
-
-    card.append(thumb, title, desc);
-    card.onclick = () => pilihVideo(index, hasil);
-
-    gallery.appendChild(card);
-  });
-}
-
-// Pilih video
-function pilihVideo(index, hasil) {
-  const item = hasil[index];
-
-  document.getElementById("judulVideo").textContent = item.judul;
-  status("Memuat video...");
-
-  vvideo.pause();
-video.removeAttribute("src");
+function pilihVideo(index){
+const item=daftarVideo[index];
+document.getElementById("judulVideo").textContent=item.judul;
+document.getElementById("status").textContent="Memuat video...";
+video.pause();
+video.src=item.url;
 video.load();
-
-video.src = item.url;
-video.preload = "metadata";
-video.load();
-
-  video.onloadedmetadata = () => {
-    status("Video siap diputar: " + item.judul);
-  };
-
-  video.onerror = () => {
-    status("Video gagal diputar. Periksa file MP4 di Supabase.");
-  };
-
-  video.play().catch(() => {
-    status("Tekan tombol PLAY VIDEO untuk memulai.");
-  });
-
-  document.querySelector(".player").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+video.onloadedmetadata=()=>{
+document.getElementById("status").textContent="Video siap diputar: "+item.judul;
+};
+video.onerror=()=>{
+document.getElementById("status").textContent="Gagal memuat video. Periksa nama file di Supabase.";
+};
+video.play().catch(()=>{
+document.getElementById("status").textContent="Tekan tombol PLAY VIDEO untuk memulai.";
+});
+document.querySelector(".player").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function playVideo() {
-  video.play().catch(() => {
-    status("Tekan tombol play pada pemutar video.");
-  });
+function cariVideo(){
+const kata=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".video-card").forEach(card=>{
+card.style.display=card.dataset.name.includes(kata)?"block":"none";
+});
 }
 
-function cariVideo() {
-  tampilkanVideo();
+function kategori(nama,tombol){
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+tombol.classList.add("active");
+document.querySelectorAll(".video-card").forEach(card=>{
+card.style.display=nama==="semua"||card.dataset.category===nama?"block":"none";
+});
 }
-
-function kategori(nama, tombol) {
-  kategoriAktif = nama;
-
-  document.querySelectorAll(".categories button")
-    .forEach(b => b.classList.remove("active"));
-
-  tombol.classList.add("active");
-  tampilkanVideo();
-}
-
-// Jalankan saat halaman dibuka
-muatVideo();
 </script>
 </body>
 </html>
