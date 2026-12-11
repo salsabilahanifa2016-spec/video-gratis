@@ -4,86 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIDEY FANNY</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:15px;
-  background:#080808;color:white;
-  font-family:Arial,sans-serif
-}
+body{margin:0;padding:15px;background:#080808;color:white;font-family:Arial,sans-serif}
 .container{max-width:900px;margin:auto}
-header{
-  background:#151515;padding:20px;
-  border-bottom:3px solid red;
-  border-radius:10px;
-}
+header{background:#151515;padding:20px;border-bottom:3px solid red;border-radius:10px}
 h1{color:#ff2525;margin:0}
 header p{color:#aaa;margin-bottom:0}
 .intro{margin:25px 0}
-.search{
-  width:100%;padding:14px;
-  border-radius:8px;border:1px solid #444;
-  background:#191919;color:white;
-  font-size:16px;margin:10px 0;
-}
+.search{width:100%;padding:14px;border-radius:8px;border:1px solid #444;background:#191919;color:white;font-size:16px;margin:10px 0}
 .categories{display:flex;gap:8px;flex-wrap:wrap}
-.categories button{
-  background:#292929;color:white;
-  border:1px solid #444;padding:10px 15px;
-  border-radius:20px;cursor:pointer;
-}
+.categories button{background:#292929;color:white;border:1px solid #444;padding:10px 15px;border-radius:20px;cursor:pointer}
 .categories button.active{background:red;border-color:red}
-.player{
-  background:#181818;padding:12px;
-  border-radius:12px;margin-top:20px
-}
-video{
-  width:100%;background:black;
-  border-radius:8px;display:block;
-  max-height:500px
-}
-.play{
-  width:100%;background:red;color:white;
-  border:0;padding:14px;border-radius:8px;
-  font-size:16px;margin-top:12px;cursor:pointer
-}
-.gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;margin-top:18px
-}
-.video-card{
-  background:#202020;border:1px solid #444;
-  border-radius:12px;overflow:hidden;
-  cursor:pointer;transition:.2s
-}
+.player{background:#181818;padding:12px;border-radius:12px;margin-top:20px}
+video{width:100%;background:black;border-radius:8px;display:block;max-height:500px}
+.play{width:100%;background:red;color:white;border:0;padding:14px;border-radius:8px;font-size:16px;margin-top:12px;cursor:pointer}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.video-card{background:#202020;border:1px solid #444;border-radius:12px;overflow:hidden;cursor:pointer}
 .video-card:hover{border-color:red;transform:translateY(-3px)}
-.thumb{
-  height:130px;display:flex;
-  align-items:center;justify-content:center;
-  font-size:42px;
-  background:linear-gradient(135deg,#762c52,#172b59)
-}
+.thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:42px;background:linear-gradient(135deg,#762c52,#172b59)}
 .two{background:linear-gradient(135deg,#164e63,#312e81)}
 .three{background:linear-gradient(135deg,#7c2d12,#581c87)}
-.video-card h3{font-size:14px;padding:0 10px}
-.video-card p{font-size:12px;color:#bbb;padding:0 10px}
-.info{
-  background:#191919;padding:15px;
-  border-radius:10px;margin-top:25px
-}
+.video-card h3,.video-card p{padding:0 10px}
+.video-card h3{font-size:14px}
+.video-card p{font-size:12px;color:#bbb}
+.info{background:#191919;padding:15px;border-radius:10px;margin-top:25px}
 #status{color:#aaa;font-size:13px}
 footer{text-align:center;color:#888;margin:35px 0 10px}
-@media(max-width:400px){
-  .gallery{grid-template-columns:1fr}
-}
+@media(max-width:400px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
 <h1>▶ VIDEY FANNY</h1>
 <p>Tempat menonton video favorit Anda</p>
@@ -96,21 +48,15 @@ footer{text-align:center;color:#888;margin:35px 0 10px}
 
 <div class="player">
 <h2 id="judulVideo">Video Favorit 1</h2>
-
 <video id="myVideo" controls playsinline preload="metadata">
-<source src="https://salsabilahanifa2016-spec.github.io/video-gratis/017_010%20%284%29.mp4" type="video/mp4">
 Browser Anda tidak mendukung pemutar video.
 </video>
-
 <button class="play" onclick="playVideo()">▶ PLAY VIDEO</button>
 <p id="status">Pilih video untuk mulai menonton.</p>
 </div>
 
 <h2>🎬 GALERI VIDEO</h2>
-
-<input class="search" id="search"
-placeholder="🔍 Cari video..."
-oninput="cariVideo()">
+<input class="search" id="search" placeholder="🔍 Cari video..." oninput="cariVideo()">
 
 <div class="categories">
 <button class="active" onclick="kategori('semua',this)">Semua</button>
@@ -118,104 +64,82 @@ oninput="cariVideo()">
 <button onclick="kategori('lainnya',this)">Lainnya</button>
 </div>
 
-<div class="gallery" id="gallery">
-
-<div class="video-card" data-name="video favorit 1" data-category="favorit"
-onclick="pilihVideo(0)">
-<div class="thumb">▶</div>
-<h3>Video Favorit 1</h3>
-<p>Klik untuk menonton</p>
+<div class="gallery">
+<div class="video-card" data-name="video favorit 1" data-category="favorit" onclick="pilihVideo(0)">
+<div class="thumb">▶</div><h3>Video Favorit 1</h3><p>Klik untuk menonton</p>
 </div>
-
-<div class="video-card" data-name="video favorit 2" data-category="favorit"
-onclick="pilihVideo(1)">
-<div class="thumb two">▶</div>
-<h3>Video Favorit 2</h3>
-<p>Klik untuk menonton</p>
+<div class="video-card" data-name="video favorit 2" data-category="favorit" onclick="pilihVideo(1)">
+<div class="thumb two">▶</div><h3>Video Favorit 2</h3><p>Klik untuk menonton</p>
 </div>
-
-<div class="video-card" data-name="video favorit 3" data-category="lainnya"
-onclick="pilihVideo(2)">
-<div class="thumb three">▶</div>
-<h3>Video Favorit 3</h3>
-<p>Klik untuk menonton</p>
+<div class="video-card" data-name="video favorit 3" data-category="lainnya" onclick="pilihVideo(2)">
+<div class="thumb three">▶</div><h3>Video Favorit 3</h3><p>Klik untuk menonton</p>
 </div>
-
 </div>
 
 <div class="info">
 <h3>VIDEO GRATIS</h3>
 <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
 </div>
-
 <footer>© 2026 VIDEY FANNY</footer>
 </div>
 
 <script>
 const daftarVideo = [
-  {
-    judul: "Video Favorit 1",
-    url: "https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/vidio1.mp4"
-  },
-  {
-    judul: "Video Favorit 2",
-    url: "https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/video2%20(3)%20(1).mp4"
-  },
-  {
-    judul: "Video Favorit 3",
-    url: "https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/017_017.mp4"
-  }
+{
+judul:"Video Favorit 1",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/vidio1.mp4"
+},
+{
+judul:"Video Favorit 2",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/video2%20(3)%20(1).mp4"
+},
+{
+judul:"Video Favorit 3",
+url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/017_017.mp4"
+}
 ];
-const video = document.getElementById("myVideo");
+
+const video=document.getElementById("myVideo");
 
 function playVideo(){
- video.play().catch(()=>{
-  document.getElementById("status").textContent =
-  "Video gagal diputar. Silakan coba lagi.";
- });
+video.play().catch(()=>{
+document.getElementById("status").textContent="Video gagal diputar. Periksa alamat video.";
+});
 }
 
 function pilihVideo(index){
- const item=daftarVideo[index];
-
- document.getElementById("judulVideo").textContent=item.judul;
- document.getElementById("status").textContent="Memuat video...";
-
- video.pause();
- video.src=item.url;
- video.load();
-
- video.play().then(()=>{
-  document.getElementById("status").textContent="Sedang memutar: "+item.judul;
- }).catch(()=>{
-  document.getElementById("status").textContent=
-  "Video belum tersedia atau gagal diputar.";
- });
-
- document.querySelector(".player").scrollIntoView({
-  behavior:"smooth",block:"start"
- });
+const item=daftarVideo[index];
+document.getElementById("judulVideo").textContent=item.judul;
+document.getElementById("status").textContent="Memuat video...";
+video.pause();
+video.src=item.url;
+video.load();
+video.onloadedmetadata=()=>{
+document.getElementById("status").textContent="Video siap diputar: "+item.judul;
+};
+video.onerror=()=>{
+document.getElementById("status").textContent="Gagal memuat video. Periksa nama file di Supabase.";
+};
+video.play().catch(()=>{
+document.getElementById("status").textContent="Tekan tombol PLAY VIDEO untuk memulai.";
+});
+document.querySelector(".player").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function cariVideo(){
- const kata=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll(".video-card").forEach(card=>{
-  card.style.display=card.dataset.name.includes(kata)?"block":"none";
- });
+const kata=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".video-card").forEach(card=>{
+card.style.display=card.dataset.name.includes(kata)?"block":"none";
+});
 }
 
 function kategori(nama,tombol){
- document.querySelectorAll(".categories button").forEach(b=>
-  b.classList.remove("active")
- );
- tombol.classList.add("active");
-
- document.querySelectorAll(".video-card").forEach(card=>{
-  card.style.display=
-   nama==="semua"||card.dataset.category===nama?"block":"none";
- });
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+tombol.classList.add("active");
+document.querySelectorAll(".video-card").forEach(card=>{
+card.style.display=nama==="semua"||card.dataset.category===nama?"block":"none";
+});
 }
 </script>
-
 </body>
 </html>
