@@ -3,41 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin GOFILE GIGA</title>
+<title>VIDEY FANNY - Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial;padding:18px}
+
+body{
+margin:0;
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+
 .container{max-width:700px;margin:auto}
-header,.panel{background:#191919;padding:20px;border-radius:12px;margin-bottom:18px}
+
+header,.panel{
+background:#191919;
+padding:20px;
+border-radius:12px;
+margin-bottom:18px;
+}
+
 h1{color:#ff3030;margin-top:0}
-input,textarea{width:100%;padding:13px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:7px}
-button{padding:13px;border:0;border-radius:7px;background:#ed2525;color:white;font-weight:bold;cursor:pointer;margin:5px 0}
+
+input{
+width:100%;
+padding:13px;
+margin:8px 0;
+background:#292929;
+color:white;
+border:1px solid #555;
+border-radius:7px;
+}
+
+button{
+padding:13px;
+border:0;
+border-radius:7px;
+background:#ed2525;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin:5px 0;
+}
+
 button:disabled{opacity:.5}
 .full{width:100%}
 .hidden{display:none}
-.item{background:#292929;padding:14px;border-radius:9px;margin:12px 0}
-.item video{width:100%;max-height:250px;background:black}
+
+.item{
+background:#292929;
+padding:14px;
+border-radius:9px;
+margin:12px 0;
+}
+
+.item video{
+width:100%;
+max-height:250px;
+background:black;
+}
+
 .delete{background:#9c1717}
-#status{color:#ffd166;white-space:pre-wrap}
+
+#status{
+color:#ffd166;
+white-space:pre-wrap;
+}
+
 small{color:#aaa}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <header>
-<h1>▶ GOFILE GIGA</h1>
+<h1>▶ VIDEY FANNY</h1>
 <p>Dashboard Admin Video</p>
 </header>
 
 <div id="loginBox" class="panel">
 <h2>Login Admin</h2>
-<input id="email" type="email" placeholder="Email Admin">
-<input id="password" type="password" placeholder="Password">
+
+<input id="email" type="email"
+placeholder="Email Admin">
+
+<input id="password" type="password"
+placeholder="Password">
+
 <button class="full" id="loginBtn">LOGIN</button>
 </div>
 
 <div id="dashboard" class="hidden">
+
 <div class="panel">
 <h2>Dashboard Admin</h2>
 <p id="adminEmail"></p>
@@ -46,20 +108,30 @@ small{color:#aaa}
 
 <div class="panel">
 <h2>Upload Video MP4</h2>
-<input id="judul" type="text" placeholder="Judul video">
-<textarea id="deskripsi" placeholder="Deskripsi video"></textarea>
-<input id="file" type="file" accept="video/mp4,.mp4">
-<button class="full" id="uploadBtn">UPLOAD VIDEO</button>
+
+<input id="judul" type="text"
+placeholder="Judul video">
+
+<input id="file" type="file"
+accept="video/mp4,.mp4">
+
+<button class="full" id="uploadBtn">
+UPLOAD VIDEO
+</button>
 </div>
 
 <div class="panel">
 <h2>Daftar Video</h2>
+
 <button id="refreshBtn">REFRESH DAFTAR</button>
+
 <div id="videoList"></div>
 </div>
+
 </div>
 
 <p id="status">Silakan login menggunakan akun Admin.</p>
+
 </div>
 
 <script>
@@ -76,11 +148,14 @@ SUPABASE_KEY
 
 const $ = id => document.getElementById(id);
 
+let adminAktif = null;
+
 function status(message){
 $("status").textContent = message;
 }
 
 function tampilLogin(){
+adminAktif = null;
 $("loginBox").classList.remove("hidden");
 $("dashboard").classList.add("hidden");
 }
@@ -91,36 +166,48 @@ $("dashboard").classList.remove("hidden");
 $("adminEmail").textContent = user.email;
 }
 
-async function cekAdmin(user){
+async function cekAdmin(){
 const {data,error} = await db.rpc("is_admin");
 
 if(error) throw error;
+
 return data === true;
 }
 
 async function bukaDashboard(user){
+if(adminAktif === user.id) return;
+
 try{
-const admin = await cekAdmin(user);
+status("Memeriksa hak akses Admin...");
+
+const admin = await cekAdmin();
 
 if(!admin){
 await db.auth.signOut();
 tampilLogin();
-status("Akses ditolak. Akun ini bukan Admin.");
+status("Akses ditolak. Akun bukan Admin.");
 return;
 }
 
+adminAktif = user.id;
+
 tampilDashboard(user);
 status("Login Admin berhasil.");
+
 await muatVideo();
 
 }catch(error){
-status("Pemeriksaan Admin gagal: "+error.message);
+adminAktif = null;
 await db.auth.signOut();
 tampilLogin();
+
+status("Pemeriksaan Admin gagal: "+error.message);
 }
 }
 
+// LOGIN
 $("loginBtn").onclick = async()=>{
+
 const email = $("email").value.trim();
 const password = $("password").value;
 
@@ -134,7 +221,8 @@ status("Memeriksa login...");
 
 try{
 const {data,error} = await db.auth.signInWithPassword({
-email,password
+email,
+password
 });
 
 if(error) throw error;
@@ -148,69 +236,80 @@ $("loginBtn").disabled = false;
 }
 };
 
+// LOGOUT
 $("logoutBtn").onclick = async()=>{
+
 await db.auth.signOut();
+
 tampilLogin();
 status("Kamu sudah logout.");
 };
 
+// MEMUAT DAFTAR VIDEO
 async function muatVideo(){
-$("videoList").textContent="Memuat daftar video...";
+
+$("videoList").textContent = "Memuat daftar video...";
 
 const {data,error} = await db
 .from("videos")
-.select("*")
+.select("id,title,file_path,created_at")
 .order("created_at",{ascending:false});
 
 if(error){
-$("videoList").textContent="Gagal: "+error.message;
+$("videoList").textContent =
+"Gagal memuat video: "+error.message;
 return;
 }
 
-$("videoList").innerHTML="";
+$("videoList").innerHTML = "";
 
-if(!data.length){
-$("videoList").textContent="Belum ada video.";
+if(!data || data.length === 0){
+$("videoList").textContent = "Belum ada video.";
 return;
 }
 
 data.forEach(item=>{
-const url = db.storage.from("videos")
-.getPublicUrl(item.storage_path).data.publicUrl;
 
-const card=document.createElement("div");
-card.className="item";
+const url = db.storage
+.from("videos")
+.getPublicUrl(item.file_path).data.publicUrl;
 
-const title=document.createElement("h3");
-title.textContent=item.title;
+const card = document.createElement("div");
+card.className = "item";
 
-const desc=document.createElement("p");
-desc.textContent=item.description || "";
+const title = document.createElement("h3");
+title.textContent = item.title;
 
-const player=document.createElement("video");
-player.src=url;
-player.controls=true;
-player.preload="metadata";
+const player = document.createElement("video");
+player.src = url;
+player.controls = true;
+player.preload = "metadata";
 
-const del=document.createElement("button");
-del.className="delete";
-del.textContent="HAPUS VIDEO";
+const del = document.createElement("button");
+del.className = "delete";
+del.textContent = "HAPUS VIDEO";
 
-del.onclick=()=>hapusVideo(item);
+del.onclick = ()=>hapusVideo(item);
 
-card.append(title,desc,player,del);
+card.append(title,player,del);
+
 $("videoList").appendChild(card);
+
 });
 }
 
+// MENGHAPUS VIDEO
 async function hapusVideo(item){
-if(!confirm("Yakin ingin menghapus "+item.title+"?")) return;
+
+if(!confirm("Yakin ingin menghapus "+item.title+"?")){
+return;
+}
 
 status("Menghapus video...");
 
 const {error:storageError} = await db.storage
 .from("videos")
-.remove([item.storage_path]);
+.remove([item.file_path]);
 
 if(storageError){
 status("Gagal menghapus file: "+storageError.message);
@@ -223,39 +322,52 @@ const {error:dbError} = await db
 .eq("id",item.id);
 
 if(dbError){
-status("File terhapus, tetapi data database gagal dihapus: "+dbError.message);
+status(
+"File terhapus, tetapi data database gagal dihapus: "+
+dbError.message
+);
 return;
 }
 
 status("Video berhasil dihapus.");
+
 await muatVideo();
 }
 
+// UPLOAD VIDEO
 $("uploadBtn").onclick = async()=>{
-const title=$("judul").value.trim();
-const description=$("deskripsi").value.trim();
-const file=$("file").files[0];
+
+const title = $("judul").value.trim();
+const file = $("file").files[0];
 
 if(!title || !file){
-status("Masukkan judul dan pilih file MP4.");
+status("Masukkan judul dan pilih video MP4.");
 return;
 }
 
-if(!file.name.toLowerCase().endsWith(".mp4") ||
-file.type !== "video/mp4"){
+if(
+!file.name.toLowerCase().endsWith(".mp4") ||
+(file.type && file.type !== "video/mp4")
+){
 status("File harus berformat MP4.");
 return;
 }
 
-$("uploadBtn").disabled=true;
+$("uploadBtn").disabled = true;
+
+let path = null;
 
 try{
+
 status("Mengupload video...");
 
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const path=Date.now()+"_"+safeName;
+const safeName = file.name.replace(
+/[^a-zA-Z0-9._-]/g,"_"
+);
 
-const {error:uploadError}=await db.storage
+path = Date.now()+"_"+safeName;
+
+const {error:uploadError} = await db.storage
 .from("videos")
 .upload(path,file,{
 contentType:"video/mp4",
@@ -264,54 +376,74 @@ upsert:false
 
 if(uploadError) throw uploadError;
 
-const {error:insertError}=await db
+// MENYIMPAN DATA SESUAI KOLOM DATABASE
+const {error:insertError} = await db
 .from("videos")
 .insert({
 title:title,
-description:description,
-storage_path:path
+file_path:path
 });
 
-if(insertError){
-await db.storage.from("videos").remove([path]);
-throw insertError;
-}
+if(insertError) throw insertError;
 
 status("Upload video berhasil!");
 
-$("judul").value="";
-$("deskripsi").value="";
-$("file").value="";
+$("judul").value = "";
+$("file").value = "";
 
 await muatVideo();
 
 }catch(error){
+
+if(path){
+await db.storage
+.from("videos")
+.remove([path]);
+}
+
 status("Upload gagal: "+error.message);
+
 }finally{
-$("uploadBtn").disabled=false;
+$("uploadBtn").disabled = false;
 }
 };
 
-$("refreshBtn").onclick=muatVideo;
+// REFRESH
+$("refreshBtn").onclick = muatVideo;
 
+// PEMERIKSAAN SESSION
 db.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_IN" && session){
-setTimeout(()=>bukaDashboard(session.user),0);
+
+if(event === "SIGNED_IN" && session){
+setTimeout(()=>{
+bukaDashboard(session.user);
+},0);
 }
-if(event==="SIGNED_OUT"){
+
+if(event === "SIGNED_OUT"){
 tampilLogin();
 }
+
 });
 
+// CEK SESSION SAAT HALAMAN DIBUKA
 (async()=>{
-const {data:{session}}=await db.auth.getSession();
 
-if(session){
-await bukaDashboard(session.user);
+const {data,error} = await db.auth.getSession();
+
+if(error){
+status("Gagal memeriksa session: "+error.message);
+return;
+}
+
+if(data.session){
+await bukaDashboard(data.session.user);
 }else{
 tampilLogin();
 }
+
 })();
+
 </script>
 </body>
 </html>
