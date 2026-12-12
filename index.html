@@ -32,7 +32,18 @@ video{width:100%;background:black;border-radius:8px;display:block;max-height:500
 #status{color:#aaa;font-size:13px}
 footer{text-align:center;color:#888;margin:35px 0 10px}
 @media(max-width:400px){.gallery{grid-template-columns:1fr}}
-</style>
+.share{
+width:calc(100% - 20px);
+margin:5px 10px 12px;
+padding:11px;
+background:#1769aa;
+color:white;
+border:0;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
+}</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div class="container">
@@ -64,16 +75,8 @@ Browser Anda tidak mendukung pemutar video.
 <button onclick="kategori('lainnya',this)">Lainnya</button>
 </div>
 
-<div class="gallery">
-<div class="video-card" data-name="video favorit 1" data-category="favorit" onclick="pilihVideo(0)">
-<div class="thumb">▶</div><h3>Video Favorit 1</h3><p>Klik untuk menonton</p>
-</div>
-<div class="video-card" data-name="video favorit 2" data-category="favorit" onclick="pilihVideo(1)">
-<div class="thumb two">▶</div><h3>Video Favorit 2</h3><p>Klik untuk menonton</p>
-</div>
-<div class="video-card" data-name="video favorit 3" data-category="lainnya" onclick="pilihVideo(2)">
-<div class="thumb three">▶</div><h3>Video Favorit 3</h3><p>Klik untuk menonton</p>
-</div>
+<div class="gallery" id="gallery">
+  <p id="loading">Memuat video...</p>
 </div>
 
 <div class="info">
@@ -84,79 +87,193 @@ Browser Anda tidak mendukung pemutar video.
 </div>
 
 <script>
-const SMART_LINK = "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
+const SUPABASE_URL =
+"https://caozpvkxlribhnxtxcig.supabase.co";
 
+const SUPABASE_KEY =
+"sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
+
+const SMART_LINK =
+"https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const video = document.getElementById("myVideo");
+
+let daftarVideo = [];
+let videoAktif = null;
 let iklanSudahDibuka = false;
 
 function bukaIklanPopunder(){
   if(iklanSudahDibuka) return;
 
-  const tabIklan = window.open(SMART_LINK, "_blank");
+  const tab = window.open(SMART_LINK, "_blank");
 
-  if(tabIklan){
-    iklanSudahDibuka = true;
-  }
-}const daftarVideo = [
-{
-judul:"Video Favorit 1",
-url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/vidio1.mp4"
-},
-{
-judul:"Video Favorit 2",
-url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/video2%20(3)%20(1).mp4"
-},
-{
-judul:"Video Favorit 3",
-url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/017_017.mp4"
+  if(tab) iklanSudahDibuka = true;
 }
-];
-
-const video=document.getElementById("myVideo");
 
 function playVideo(){
+  if(!videoAktif){
+    document.getElementById("status").textContent =
+      "Pilih video terlebih dahulu.";
+    return;
+  }
+
   bukaIklanPopunder();
 
   video.play().catch(()=>{
-    document.getElementById("status").textContent=
-      "Video gagal diputar. Periksa alamat video.";
+    document.getElementById("status").textContent =
+      "Tekan PLAY VIDEO untuk memulai.";
   });
 }
 
-function pilihVideo(index){
-  bukaIklanPopunder();
+// MEMUAT VIDEO DARI SUPABASE
+async function muatVideo(){
 
-  const item=daftarVideo[index];
-document.getElementById("judulVideo").textContent=item.judul;
-document.getElementById("status").textContent="Memuat video...";
-video.pause();
-video.src=item.url;
-video.load();
-video.onloadedmetadata=()=>{
-document.getElementById("status").textContent="Video siap diputar: "+item.judul;
-};
-video.onerror=()=>{
-document.getElementById("status").textContent="Gagal memuat video. Periksa nama file di Supabase.";
-};
-video.play().catch(()=>{
-document.getElementById("status").textContent="Tekan tombol PLAY VIDEO untuk memulai.";
-});
-document.querySelector(".player").scrollIntoView({behavior:"smooth",block:"start"});
+  const gallery = document.getElementById("gallery");
+
+  gallery.textContent = "Memuat video...";
+
+  const {data,error} = await db
+    .from("videos")
+    .select("id,title,file_path,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    gallery.textContent =
+      "Gagal memuat video: " + error.message;
+    return;
+  }
+
+  daftarVideo = data || [];
+  gallery.innerHTML = "";
+
+  if(daftarVideo.length === 0){
+    gallery.textContent = "Belum ada video.";
+    return;
+  }
+
+  daftarVideo.forEach(item=>{
+
+    const url = db.storage
+      .from("videos")
+      .getPublicUrl(item.file_path).data.publicUrl;
+
+    const card = document.createElement("div");
+    card.className = "video-card";
+    card.dataset.name = item.title.toLowerCase();
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+    thumb.textContent = "▶";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const desc = document.createElement("p");
+    desc.textContent = "Klik untuk menonton";
+
+    const share = document.createElement("button");
+    share.className = "share";
+    share.textContent = "🔗 SALIN LINK";
+
+    share.onclick = async(event)=>{
+      event.stopPropagation();
+
+      const link = new URL(window.location.href);
+      link.searchParams.set("video",item.id);
+      link.hash = "";
+
+      try{
+        await navigator.clipboard.writeText(link.toString());
+        document.getElementById("status").textContent =
+          "Link berhasil disalin!";
+      }catch(error){
+        window.prompt("Salin link video:",link.toString());
+      }
+    };
+
+    card.onclick = ()=>{
+      pilihVideo(item);
+    };
+
+    card.append(thumb,title,desc,share);
+    gallery.appendChild(card);
+
+  });
+
+  // MEMBUKA VIDEO DARI LINK BERBAGI
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const id = params.get("video");
+
+  if(id){
+    const pilihan = daftarVideo.find(
+      item => String(item.id) === id
+    );
+
+    if(pilihan){
+      pilihVideo(pilihan);
+    }
+  }
 }
 
+// MEMILIH VIDEO
+function pilihVideo(item){
+
+  videoAktif = item;
+
+  const url = db.storage
+    .from("videos")
+    .getPublicUrl(item.file_path).data.publicUrl;
+
+  document.getElementById("judulVideo").textContent =
+    item.title;
+
+  document.getElementById("status").textContent =
+    "Memuat video...";
+
+  video.pause();
+  video.src = url;
+  video.load();
+
+  video.onloadedmetadata = ()=>{
+    document.getElementById("status").textContent =
+      "Video siap diputar: " + item.title;
+  };
+
+  video.onerror = ()=>{
+    document.getElementById("status").textContent =
+      "Gagal memuat video.";
+  };
+
+  document.querySelector(".player").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+// PENCARIAN VIDEO
 function cariVideo(){
-const kata=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".video-card").forEach(card=>{
-card.style.display=card.dataset.name.includes(kata)?"block":"none";
-});
+
+  const kata = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".video-card").forEach(card=>{
+    card.style.display =
+      card.dataset.name.includes(kata) ? "block" : "none";
+  });
 }
 
-function kategori(nama,tombol){
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-tombol.classList.add("active");
-document.querySelectorAll(".video-card").forEach(card=>{
-card.style.display=nama==="semua"||card.dataset.category===nama?"block":"none";
-});
-}
+// JALANKAN GALERI
+muatVideo();
+</script>
 </script>
 </body>
 </html>
