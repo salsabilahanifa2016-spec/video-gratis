@@ -123,7 +123,9 @@ function playVideo(){
 }
 
 function pilihVideo(index){
-const item=daftarVideo[index];
+  bukaIklanPopunder();
+
+  const item=daftarVideo[index];
 document.getElementById("judulVideo").textContent=item.judul;
 document.getElementById("status").textContent="Memuat video...";
 video.pause();
