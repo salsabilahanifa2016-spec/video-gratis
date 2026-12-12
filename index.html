@@ -205,17 +205,22 @@ preview.addEventListener("seeked", () => {
 
 thumb.appendChild(preview);
 
+const playIcon = document.createElement("span");
+playIcon.textContent = "▶";
+thumb.appendChild(playIcon);
+
 thumb.style.cursor = "pointer";
 
 thumb.addEventListener("click", () => {
   window.location.href = url;
 });
+
 preview.addEventListener("seeked", () => {
   preview.pause();
 });
 
 preview.addEventListener("error", () => {
-  console.log("Preview video gagal dimuat:", url);
+  console.log("Preview gagal dimuat:", url);
 });
 
 const playIcon = document.createElement("span");
