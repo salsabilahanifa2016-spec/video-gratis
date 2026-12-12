@@ -195,9 +195,17 @@ preview.playsInline = true;
 preview.preload = "metadata";
 
 preview.addEventListener("loadedmetadata", () => {
-  if (Number.isFinite(preview.duration) && preview.duration > 1) {
+  if (Number.isFinite(preview.duration) && preview.duration > 0) {
     preview.currentTime = Math.min(1, preview.duration / 2);
   }
+});
+
+preview.addEventListener("seeked", () => {
+  preview.pause();
+});
+
+preview.addEventListener("error", () => {
+  console.log("Preview video gagal dimuat:", url);
 });
 
 const playIcon = document.createElement("span");
