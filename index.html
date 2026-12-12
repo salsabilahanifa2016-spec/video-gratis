@@ -199,7 +199,17 @@ preview.addEventListener("loadedmetadata", () => {
     preview.currentTime = Math.min(1, preview.duration / 2);
   }
 });
+preview.addEventListener("seeked", () => {
+  preview.pause();
+});
 
+thumb.appendChild(preview);
+
+thumb.style.cursor = "pointer";
+
+thumb.addEventListener("click", () => {
+  window.location.href = url;
+});
 preview.addEventListener("seeked", () => {
   preview.pause();
 });
