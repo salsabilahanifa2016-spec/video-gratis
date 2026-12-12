@@ -84,7 +84,19 @@ Browser Anda tidak mendukung pemutar video.
 </div>
 
 <script>
-const daftarVideo = [
+const SMART_LINK = "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
+
+let iklanSudahDibuka = false;
+
+function bukaIklanPopunder(){
+  if(iklanSudahDibuka) return;
+
+  const tabIklan = window.open(SMART_LINK, "_blank");
+
+  if(tabIklan){
+    iklanSudahDibuka = true;
+  }
+}const daftarVideo = [
 {
 judul:"Video Favorit 1",
 url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/vidio1.mp4"
@@ -102,9 +114,12 @@ url:"https://caozpvkxlribhnxtxcig.supabase.co/storage/v1/object/public/videos/01
 const video=document.getElementById("myVideo");
 
 function playVideo(){
-video.play().catch(()=>{
-document.getElementById("status").textContent="Video gagal diputar. Periksa alamat video.";
-});
+  bukaIklanPopunder();
+
+  video.play().catch(()=>{
+    document.getElementById("status").textContent=
+      "Video gagal diputar. Periksa alamat video.";
+  });
 }
 
 function pilihVideo(index){
