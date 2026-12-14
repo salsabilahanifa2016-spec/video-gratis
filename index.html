@@ -207,39 +207,18 @@ preview.muted = true;
 preview.playsInline = true;
 preview.preload = "metadata";
 
-preview.addEventListener("loadedmetadata", () => {
-  if (Number.isFinite(preview.duration) && preview.duration > 0) {
-    preview.currentTime = Math.min(1, preview.duration / 2);
-  }
-});
-preview.addEventListener("seeked", () => {
-  preview.pause();
-});
-
-thumb.appendChild(preview);
-
-const playIcon = document.createElement("span");
-playIcon.textContent = "▶";
-thumb.appendChild(playIcon);
-
-thumb.style.cursor = "pointer";
-
-thumb.addEventListener("click", () => {
-  window.location.href = url;
-});
-
-preview.addEventListener("seeked", () => {
-  preview.pause();
-});
-
-preview.addEventListener("error", () => {
-  console.log("Preview gagal dimuat:", url);
-});
+preview.preload = "none";
 
 const playIcon = document.createElement("span");
 playIcon.textContent = "▶";
 
 thumb.append(preview, playIcon);
+
+thumb.style.cursor = "pointer";
+
+thumb.addEventListener("click", () => {
+  pilihVideo(item);
+});
 
     const title = document.createElement("h3");
     title.textContent = item.title;
