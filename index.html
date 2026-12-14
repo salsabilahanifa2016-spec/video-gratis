@@ -235,21 +235,23 @@ thumb.addEventListener("click", () => {
     share.textContent = "🔗 SALIN LINK";
 
     share.onclick = async(event)=>{
-      event.stopPropagation();
+  event.stopPropagation();
 
-      const link = new URL(window.location.href);
-      link.searchParams.set("video",item.id);
-      link.hash = "";
+  const link = new URL(
+    "https://caozpvkxlribhnxtxcig.supabase.co/functions/v1/video-preview"
+  );
 
-      try{
-        await navigator.clipboard.writeText(link.toString());
-        document.getElementById("status").textContent =
-          "Link berhasil disalin!";
-      }catch(error){
-        window.prompt("Salin link video:",link.toString());
-      }
-    };
+  link.searchParams.set("video", item.id);
 
+  try{
+    await navigator.clipboard.writeText(link.toString());
+
+    document.getElementById("status").textContent =
+      "Link berhasil disalin!";
+  }catch(error){
+    window.prompt("Salin link video:",link.toString());
+  }
+};
     card.onclick = ()=>{
       pilihVideo(item);
     };
