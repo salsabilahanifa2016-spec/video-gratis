@@ -292,9 +292,7 @@ function playVideo() {
 
 // MEMBUAT LINK BERBAGI VIDEY FANNY
 function buatLinkShare(item) {
-  const link = new URL(PAGE_URL);
-  link.searchParams.set("video", item.id);
-  return link.toString();
+  return `${SUPABASE_URL}/functions/v1/video-preview?id=${encodeURIComponent(item.id)}`;
 }
 
 // SALIN LINK
