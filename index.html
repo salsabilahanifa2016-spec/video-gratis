@@ -294,7 +294,7 @@ function playVideo() {
 
 // MEMBUAT LINK PREVIEW SUPABASE
 function buatLinkShare(item) {
-  const link = new URL(PAGE_URL);
+  const link = new URL(PREVIEW_URL);
   link.searchParams.set("video", item.id);
   return link.toString();
 }
