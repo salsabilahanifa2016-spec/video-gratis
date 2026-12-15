@@ -204,6 +204,37 @@ header p {
   background: #2585d0;
 }
 
+/* IKLAN / SPONSOR */
+.ad-box {
+  margin-top: 20px;
+  padding: 14px;
+  background: #191919;
+  border: 1px solid #444;
+  border-radius: 10px;
+}
+.ad-box h3 {
+  margin: 0 0 10px;
+  color: #ffb347;
+  font-size: 15px;
+}
+.ad-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.ad-links a {
+  display: block;
+  padding: 11px 12px;
+  border-radius: 7px;
+  background: #252a3d;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+.ad-links a:hover {
+  background: #343c59;
+}
+
 /* INFORMASI */
 
 .info {
@@ -251,6 +282,7 @@ footer {
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
 </head>
 
 <body>
@@ -265,6 +297,19 @@ footer {
 <section class="intro">
   <h2>Selamat Datang!</h2>
   <p>Nikmati koleksi video favorit Anda.</p>
+</section>
+
+<!-- IKLAN SPONSOR -->
+<section class="ad-box" aria-label="Iklan sponsor">
+  <h3>IKLAN SPONSOR</h3>
+  <div class="ad-links">
+    <a href="https://brijmohan.org/21/a6a1f007f991ebf926c3375069a572da"
+       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 1</a>
+    <a href="https://ahuramazda.org/1/cb5dfc16adc2216a090804a2a0c897d0"
+       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 2</a>
+    <a href="https://asiaso.org/4/1338faa22300d24427c46f1232575022"
+       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 3</a>
+  </div>
 </section>
 
 <!-- PEMUTAR VIDEO -->
@@ -322,9 +367,6 @@ const SUPABASE_KEY =
 const PAGE_URL =
   "https://salsabilahanifa2016-spec.github.io/video-gratis/";
 
-const SMART_LINK =
-  "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
-
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
@@ -334,22 +376,6 @@ const video = document.getElementById("myVideo");
 
 let daftarVideo = [];
 let videoAktif = null;
-let iklanSudahDibuka = false;
-
-
-// IKLAN POPUNDER
-
-function bukaIklanPopunder() {
-
-  if (iklanSudahDibuka) return;
-
-  const tab = window.open(SMART_LINK, "_blank");
-
-  if (tab) {
-    iklanSudahDibuka = true;
-  }
-
-}
 
 
 // MEMUTAR VIDEO
@@ -363,8 +389,6 @@ function playVideo() {
 
     return;
   }
-
-  bukaIklanPopunder();
 
   video.play().catch(() => {
 
@@ -618,7 +642,7 @@ function pilihVideo(item) {
     .from("videos")
     .getPublicUrl(item.file_path).data.publicUrl;
 
-  document.getElementById("Gofile.io").textContent =
+  document.getElementById("judulVideo").textContent =
     item.title || "Video Favorit";
 
   document.getElementById("status").textContent =
