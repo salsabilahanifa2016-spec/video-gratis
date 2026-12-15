@@ -290,9 +290,9 @@ function playVideo() {
   });
 }
 
-// MEMBUAT LINK BERBAGI VIDEY FANNY
+// MEMBUAT LINK BERBAGI LANGSUNG KE GITHUB PAGES
 function buatLinkShare(item) {
-  return `${SUPABASE_URL}/functions/v1/video-preview?id=${encodeURIComponent(item.id)}`;
+  return `${PAGE_URL}?video=${encodeURIComponent(item.id)}`;
 }
 
 // SALIN LINK
