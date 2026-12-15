@@ -12,6 +12,7 @@
 <meta property="og:description" content="Berbagi video dengan mudah.">
 <meta property="og:url" content="https://salsabilahanifa2016-spec.github.io/video-gratis/">
 <meta property="og:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
+<meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="gofile.io">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
@@ -250,9 +251,6 @@ const SUPABASE_KEY =
 const PAGE_URL =
   "https://salsabilahanifa2016-spec.github.io/video-gratis/";
 
-const PREVIEW_URL =
-  "https://caozpvkxlribhnxtxcig.supabase.co/functions/v1/video-preview";
-
 const SMART_LINK =
   "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
 
@@ -292,15 +290,10 @@ function playVideo() {
   });
 }
 
-// MEMBUAT LINK PREVIEW SUPABASE
-
+// MEMBUAT LINK BERBAGI VIDEY FANNY
 function buatLinkShare(item) {
-  const link = new URL(
-    "https://caozpvkxlribhnxtxcig.supabase.co/functions/v1/video-preview"
-  );
-
+  const link = new URL(PAGE_URL);
   link.searchParams.set("video", item.id);
-
   return link.toString();
 }
 
@@ -413,7 +406,7 @@ async function muatVideo() {
     gallery.appendChild(card);
   });
 
-  // MEMBUKA VIDEO DARI LINK GITHUB
+  // MEMBUKA VIDEO DARI LINK BERBAGI
   const params = new URLSearchParams(window.location.search);
   const id = params.get("video");
 
