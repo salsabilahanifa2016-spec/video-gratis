@@ -1,30 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  https://brijmohan.org/21/a6a1f007f991ebf926c3375069a572da
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-
-<title>VIDEY FANNY - gofile.io</title>
-
-<meta name="description" content="Berbagi video dengan mudah.">
+<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
+<title>gofile.io</title>
+<meta name="description" content="Tempat menonton dan berbagi video favorit Anda.">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="gofile.io">
-<meta property="og:title" content="Gofile.io">
-<meta property="og:description" content="Salsabila.">
+<meta property="og:title" content="gofile.io">
+<meta property="og:description" content="Berbagi video dengan mudah.">
 <meta property="og:url" content="https://salsabilahanifa2016-spec.github.io/video-gratis/">
-<meta property="og:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png?v=2">
+<meta property="og:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="gofile.io">
-<meta name="twitter:description" content="Salsabila.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png?v=2">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
 
 <style>
 * {
@@ -76,8 +67,6 @@ header p {
   margin: 10px 0;
 }
 
-/* PEMUTAR VIDEO */
-
 .player {
   background: #181818;
   padding: 12px;
@@ -105,47 +94,34 @@ header p {
   cursor: pointer;
 }
 
-/* GALERI VIDEO */
-
 .gallery {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
 
-/* THUMBNAIL HORIZONTAL GOOFILE */
-
 .video-card {
-  display: grid;
-  grid-template-columns: 32% 1fr;
-  grid-template-rows: auto auto auto auto;
-  background: #20243a;
+  background: #202020;
   border: 1px solid #444;
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  min-height: 115px;
-  transition: 0.2s;
 }
 
 .video-card:hover {
-  border-color: #777;
-  transform: translateY(-2px);
+  border-color: red;
+  transform: translateY(-3px);
 }
 
-/* GAMBAR KIRI */
-
 .thumb {
-  grid-column: 1;
-  grid-row: 1 / 5;
-  height: 115px;
+  height: 130px;
+  position: relative;
   overflow: hidden;
-  background: white;
+  background: #111;
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .thumb video {
@@ -156,87 +132,37 @@ header p {
 
 .thumb span {
   position: absolute;
-  font-size: 28px;
+  font-size: 35px;
   color: white;
   text-shadow: 0 2px 8px black;
   pointer-events: none;
 }
-https://ahuramazda.org/1/cb5dfc16adc2216a090804a2a0c897d0
-/* TULISAN KANAN */
 
-.video-domain {
-  grid-column: 2;
-  margin: 9px 10px 2px;
-  color: #c4c8d8;
-  font-size: 13px;
+.video-card h3,
+.video-card p {
+  padding: 0 10px;
 }
 
 .video-card h3 {
-  grid-column: 2;
-  margin: 2px 10px;
-  font-size: 16px;
-  color: white;
+  font-size: 14px;
 }
 
 .video-card p {
-  grid-column: 2;
-  margin: 2px 10px;
-  font-size: 13px;
+  font-size: 12px;
   color: #bbb;
 }
 
-/* TOMBOL SHARE */
-
 .share {
-  grid-column: 2;
   width: calc(100% - 20px);
-  margin: 5px 10px 8px;
-  padding: 7px;
+  margin: 5px 10px 12px;
+  padding: 11px;
   background: #1769aa;
   color: white;
   border: 0;
   border-radius: 7px;
-  font-size: 12px;
   font-weight: bold;
   cursor: pointer;
 }
-
-.share:hover {
-  background: #2585d0;
-}
-
-/* IKLAN / SPONSOR */
-.ad-box {
-  margin-top: 20px;
-  padding: 14px;
-  background: #191919;
-  border: 1px solid #444;
-  border-radius: 10px;
-}
-.ad-box h3 {
-  margin: 0 0 10px;
-  color: #ffb347;
-  font-size: 15px;
-}
-.ad-links {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-.ad-links a {
-  display: block;
-  padding: 11px 12px;
-  border-radius: 7px;
-  background: #252a3d;
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-.ad-links a:hover {
-  background: #343c59;
-}
-
-/* INFORMASI */
 
 .info {
   background: #191919;
@@ -256,42 +182,21 @@ footer {
   margin: 35px 0 10px;
 }
 
-/* TAMPILAN HP */
-
 @media(max-width:400px) {
-  .video-card {
-    grid-template-columns: 32% 1fr;
-    min-height: 105px;
-  }
-
-  .thumb {
-    height: 105px;
-  }
-
-  .video-card h3 {
-    font-size: 14px;
-  }
-
-  .video-domain {
-    font-size: 12px;
-  }
-
-  .video-card p {
-    font-size: 12px;
+  .gallery {
+    grid-template-columns: 1fr;
   }
 }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
 </head>
 
 <body>
-
 <div class="container">
 
 <header>
-  <h1>▶ VIDEY FANNY</h1>
+  <h1>▶ gofile.io</h1>
   <p>Tempat menonton video favorit Anda</p>
 </header>
 
@@ -300,23 +205,7 @@ footer {
   <p>Nikmati koleksi video favorit Anda.</p>
 </section>
 
-<!-- IKLAN SPONSOR -->
-<section class="ad-box" aria-label="Iklan sponsor">
-  <h3>IKLAN SPONSOR</h3>
-  <div class="ad-links">
-    <a href="https://brijmohan.org/21/a6a1f007f991ebf926c3375069a572da"
-       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 1</a>
-    <a href="https://ahuramazda.org/1/cb5dfc16adc2216a090804a2a0c897d0"
-       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 2</a>
-    <a href="https://asiaso.org/4/1338faa22300d24427c46f1232575022"
-       target="_blank" rel="sponsored noopener noreferrer">Kunjungi Sponsor 3</a>
-  </div>
-</section>
-
-<!-- PEMUTAR VIDEO -->
-
 <div class="player">
-
   <h2 id="judulVideo">Video Favorit 1</h2>
 
   <video id="myVideo" controls playsinline preload="metadata">
@@ -328,10 +217,7 @@ footer {
   </button>
 
   <p id="status">Pilih video untuk mulai menonton.</p>
-
 </div>
-
-<!-- GALERI -->
 
 <h2>🎬 GALERI VIDEO</h2>
 
@@ -351,14 +237,11 @@ footer {
   <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
 </div>
 
-<footer>© 2026 VIDEY FANNY</footer>
+<footer>© 2026 gofile.io</footer>
 
 </div>
 
 <script>
-
-// KONFIGURASI SUPABASE
-
 const SUPABASE_URL =
   "https://caozpvkxlribhnxtxcig.supabase.co";
 
@@ -367,6 +250,9 @@ const SUPABASE_KEY =
 
 const PAGE_URL =
   "https://salsabilahanifa2016-spec.github.io/video-gratis/";
+
+const SMART_LINK =
+  "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -377,92 +263,70 @@ const video = document.getElementById("myVideo");
 
 let daftarVideo = [];
 let videoAktif = null;
+let iklanSudahDibuka = false;
 
+// IKLAN POPUNDER
+function bukaIklanPopunder() {
+  if (iklanSudahDibuka) return;
+
+  const tab = window.open(SMART_LINK, "_blank");
+
+  if (tab) iklanSudahDibuka = true;
+}
 
 // MEMUTAR VIDEO
-
 function playVideo() {
-
   if (!videoAktif) {
-
     document.getElementById("status").textContent =
       "Pilih video terlebih dahulu.";
-
     return;
   }
 
-  video.play().catch(() => {
+  bukaIklanPopunder();
 
+  video.play().catch(() => {
     document.getElementById("status").textContent =
       "Tekan PLAY VIDEO untuk memulai.";
-
   });
-
 }
 
-
-// MEMBUAT LINK BERBAGI
-
+// MEMBUAT LINK BERBAGI LANGSUNG KE GITHUB PAGES
 function buatLinkShare(item) {
-
-  const link = new URL(PAGE_URL);
-
-  link.searchParams.set("video", item.id);
-
-  return link.toString();
-
+  return `${PAGE_URL}?video=${encodeURIComponent(item.id)}`;
 }
-
 
 // SALIN LINK
-
 async function salinLink(item) {
-
   const link = buatLinkShare(item);
 
   try {
-
     await navigator.clipboard.writeText(link);
 
     document.getElementById("status").textContent =
       "Link berhasil disalin! Silakan bagikan.";
-
   } catch (error) {
-
     const area = document.createElement("textarea");
-
     area.value = link;
     area.style.position = "fixed";
     area.style.opacity = "0";
 
     document.body.appendChild(area);
-
     area.select();
 
     const berhasil = document.execCommand("copy");
-
     area.remove();
 
     if (berhasil) {
-
       document.getElementById("status").textContent =
         "Link berhasil disalin!";
-
     } else {
-
       window.prompt("Salin link video:", link);
-
     }
-
   }
-
 }
 
-
 // MEMUAT VIDEO DARI SUPABASE
-
 async function muatVideo() {
-
   const gallery = document.getElementById("gallery");
 
   gallery.textContent = "Memuat video...";
@@ -473,170 +337,90 @@ async function muatVideo() {
     .order("created_at", { ascending: false });
 
   if (error) {
-
     gallery.textContent =
       "Gagal memuat video: " + error.message;
-
     return;
-
   }
 
   daftarVideo = data || [];
-
   gallery.innerHTML = "";
 
   if (daftarVideo.length === 0) {
-
     gallery.textContent = "Belum ada video.";
-
     return;
-
   }
 
-
-  // MEMBUAT KARTU VIDEO
-
   daftarVideo.forEach(item => {
-
     const url = db.storage
       .from("videos")
       .getPublicUrl(item.file_path).data.publicUrl;
 
     const card = document.createElement("div");
-
     card.className = "video-card";
+    card.dataset.name = (item.title || "").toLowerCase();
 
-    card.dataset.name =
-      (item.title || "").toLowerCase();
-
-
-    // THUMBNAIL KIRI
-
+    // THUMBNAIL VIDEO
     const thumb = document.createElement("div");
-
     thumb.className = "thumb";
 
     const preview = document.createElement("video");
-
     preview.src = url;
     preview.muted = true;
     preview.playsInline = true;
     preview.preload = "none";
 
     const playIcon = document.createElement("span");
-
     playIcon.textContent = "▶";
 
     thumb.append(preview, playIcon);
 
+    thumb.addEventListener("click", event => {
+      event.stopPropagation();
+      pilihVideo(item);
+    });
 
-    // DOMAIN GOOFILE
-
-    const domain = document.createElement("div");
-
-    domain.className = "video-domain";
-
-    domain.textContent = "gofile.io";
-
-
-    // JUDUL VIDEO
-
+    // JUDUL
     const title = document.createElement("h3");
-
-    title.textContent = item.title || "JUDUL VIDEO";
-
-
-    // DESKRIPSI
+    title.textContent = item.title || "Video Favorit";
 
     const desc = document.createElement("p");
-
-    desc.textContent = "Salsabila.";
-
+    desc.textContent = "Klik untuk menonton";
 
     // TOMBOL SALIN LINK
-
     const share = document.createElement("button");
-
     share.className = "share";
-
     share.textContent = "🔗 SALIN LINK";
 
-
-    // KLIK THUMBNAIL
-
-    thumb.addEventListener("click", event => {
-
-      event.stopPropagation();
-
-      pilihVideo(item);
-
-    });
-
-
-    // KLIK SHARE
-
     share.addEventListener("click", event => {
-
       event.stopPropagation();
-
       salinLink(item);
-
     });
-
-
-    // KLIK KARTU
 
     card.addEventListener("click", () => {
-
       pilihVideo(item);
-
     });
 
-
-    // MASUKKAN SEMUA ELEMEN
-
-    card.append(
-      thumb,
-      domain,
-      title,
-      desc,
-      share
-    );
-
+    card.append(thumb, title, desc, share);
     gallery.appendChild(card);
-
   });
 
-
   // MEMBUKA VIDEO DARI LINK BERBAGI
-
-  const params = new URLSearchParams(
-    window.location.search
-  );
-
+  const params = new URLSearchParams(window.location.search);
   const id = params.get("video");
 
   if (id) {
-
     const pilihan = daftarVideo.find(
       item => String(item.id) === id
     );
 
     if (pilihan) {
-
       pilihVideo(pilihan);
-
     }
-
   }
-
 }
 
-
 // MEMILIH VIDEO
-
 function pilihVideo(item) {
-
   videoAktif = item;
 
   const url = db.storage
@@ -650,55 +434,39 @@ function pilihVideo(item) {
     "Memuat video...";
 
   video.pause();
-
   video.src = url;
-
   video.load();
 
   video.onloadedmetadata = () => {
-
     document.getElementById("status").textContent =
       "Video siap diputar: " + item.title;
-
   };
 
   video.onerror = () => {
-
     document.getElementById("status").textContent =
       "Gagal memuat video.";
-
   };
 
   document.querySelector(".player").scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
-
 }
 
-
 // PENCARIAN VIDEO
-
 function cariVideo() {
-
   const kata = document
     .getElementById("search")
     .value.toLowerCase();
 
   document.querySelectorAll(".video-card").forEach(card => {
-
     card.style.display =
-      card.dataset.name.includes(kata) ? "grid" : "none";
-
+      card.dataset.name.includes(kata) ? "block" : "none";
   });
-
 }
 
-
 // JALANKAN GALERI
-
 muatVideo();
-<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
 </script>
 
 </body>
