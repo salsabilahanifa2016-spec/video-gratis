@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Videos</title>
+<title>gofile.io</title>
 <meta name="description" content="Tempat menonton dan berbagi video favorit Anda.">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="gofile.io">
 <meta property="og:description" content="funny video.">
-<meta property="og:url" content="https://sal-spec.github.io/video/">
-<meta property="og:image" content="https://raw.githubusercontent.com/sal-spec/video/main/gofile-thumbnail.png">
+<meta property="og:url" content="https://salsabilahanifa2016-spec.github.io/video-gratis/">
+<meta property="og:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="gofile.io">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/sal-spec/video/main/gofile-thumbnail.png">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
 
 <style>
 * {
@@ -200,8 +200,8 @@ footer {
 </header>
 
 <section class="intro">
-  <h2>welcome</h2>
-  <p>video favorit.</p>
+  <h2>Selamat Datang!</h2>
+  <p>Nikmati koleksi video favorit Anda.</p>
 </section>
 
 <div class="player">
@@ -212,13 +212,13 @@ footer {
   </video>
 
   <button class="play" onclick="playVideo()">
-    ▶ NEXT PLAY
+    ▶ PLAY VIDEO
   </button>
 
   <p id="status">Pilih video untuk mulai menonton.</p>
 </div>
 
-<h2>🎬 MORE VIDEO</h2>
+<h2>🎬 GALERI VIDEO</h2>
 
 <input
   class="search"
@@ -232,8 +232,8 @@ footer {
 </div>
 
 <div class="info">
-  <h3>VIDEO FREE</h3>
-  <p>thanks for watching.</p>
+  <h3>VIDEO GRATIS</h3>
+  <p>Selamat menonton. Terima kasih sudah berkunjung.</p>
 </div>
 
 <footer>© 2026 gofile.io</footer>
@@ -388,11 +388,11 @@ async function muatVideo() {
     // TOMBOL SALIN LINK
     const share = document.createElement("button");
     share.className = "share";
-    share.textContent = "🔗 COPY LINK";
+    share.textContent = "🔗 SALIN LINK";
 
     share.addEventListener("click", event => {
       event.stopPropagation();
-      copyLink(item);
+      salinLink(item);
     });
 
     card.addEventListener("click", () => {
