@@ -384,8 +384,10 @@ async function muatVideo() {
     preview.src = url;
     preview.muted = true;
     preview.playsInline = true;
-    preview.preload = "none";
-
+    preview.preload = "metadata";
+preview.addEventListener("loadedmetadata", () => {
+  preview.currentTime = Math.min(1, preview.duration / 2);
+});
     const playIcon = document.createElement("span");
     playIcon.textContent = "▶";
 
